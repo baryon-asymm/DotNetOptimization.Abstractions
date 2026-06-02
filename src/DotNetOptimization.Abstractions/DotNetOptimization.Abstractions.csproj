@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <Title>DotNetOptimization.Abstractions</Title>
+        <Authors>Eduard Burachek</Authors>
+        <Description>Shared contracts for the DotNetOptimization family (DotNetDifferentialEvolution, DotNetNelderMead): the objective-function evaluator, a random-source abstraction, and a read-only solution snapshot.</Description>
+        <Copyright>Copyright (c) Eduard Burachek, 2025</Copyright>
+        <PackageProjectUrl>https://github.com/baryon-asymm/DotNetOptimization.Abstractions</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/baryon-asymm/DotNetOptimization.Abstractions</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+        <PackageTags>optimization abstractions evaluator objective-function .net</PackageTags>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <Version>1.0.0</Version>
+    </PropertyGroup>
+
+    <!--
+      Consumer experience: ship the XML doc (IntelliSense) and wire up SourceLink so debuggers
+      can step into the library's sources straight from GitHub at the exact commit.
+      SourceLink is built into the .NET 8+ SDK, so no package reference is needed.
+    -->
+    <PropertyGroup>
+        <!-- Pack the XML documentation file so consumers get IntelliSense tooltips. -->
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+        <!-- SourceLink: embed the PDB into the DLL (no separate symbol package to publish) and
+             record the GitHub repository + commit so sources resolve on demand while debugging. -->
+        <DebugType>embedded</DebugType>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+        <EmbedUntrackedSources>true</EmbedUntrackedSources>
+
+        <!-- Normalize source paths for a deterministic, SourceLink-friendly build on CI. -->
+        <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="../../LICENSE" Pack="true" PackagePath="\" />
+        <None Include="../../README.md" Pack="true" PackagePath="\" />
+    </ItemGroup>
+
+</Project>

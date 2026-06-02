@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Restore
+        run: dotnet restore DotNetOptimization.Abstractions.sln
+
+      - name: Build
+        run: dotnet build DotNetOptimization.Abstractions.sln --configuration Release --no-restore
+
+      # Deterministic unit suite must pass on every push/PR.
+      - name: Unit tests
+        run: >-
+          dotnet test DotNetOptimization.Abstractions.sln
+          --configuration Release --no-build
+          --filter "Category=Unit"
+          --collect:"XPlat Code Coverage"
